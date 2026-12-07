@@ -1,0 +1,31 @@
+body {
+    background: #f5f7fb;
+}
+
+.game-card {
+    border: 0;
+    transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.game-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.75rem 1.5rem rgba(20, 45, 70, 0.12) !important;
+}
+
+.game-art {
+    min-height: 145px;
+    background: linear-gradient(135deg, #123f5c, #168b91 55%, #c1e3d8);
+}
+
+.row > .col:nth-child(3n + 2) .game-art {
+    background: linear-gradient(135deg, #44345f, #8b5e83 55%, #e8c9aa);
+}
+
+.row > .col:nth-child(3n) .game-art {
+    background: linear-gradient(135deg, #27474e, #559b81 55%, #d2e7b6);
+}
+
+.game-art-large {
+    min-height: 340px;
+    background: linear-gradient(135deg, #123f5c, #168b91 55%, #c1e3d8);
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${game.title} + ' | GameShelf'">Speldetaljer | GameShelf</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+          crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" th:href="@{/games}">GameShelf</a>
+        <span class="navbar-text">Speldetaljer</span>
+    </div>
+</nav>
+
+<main class="container py-5">
+    <a class="link-primary text-decoration-none" th:href="@{/games}">← Tillbaka till spelkatalogen</a>
+
+    <article class="row g-4 g-lg-5 align-items-center mt-2">
+        <div class="col-12 col-lg-5">
+            <div class="game-art game-art-large rounded-4 d-flex align-items-end p-4">
+                <span class="badge text-bg-light fs-6" th:text="${game.genre}">Genre</span>
+            </div>
+        </div>
+        <div class="col-12 col-lg-7">
+            <p class="text-uppercase text-primary fw-semibold small mb-2" th:text="${game.platform}">Plattform</p>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <h1 class="display-5 fw-bold mb-0" th:text="${game.title}">Speltitel</h1>
+                <span class="badge text-bg-warning" th:if="${game.featured}">Utvalt</span>
+            </div>
+            <p class="lead text-secondary" th:text="${game.description}">Beskrivning</p>
+            <div class="border-top pt-3 mt-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <p class="text-secondary small mb-0">Pris</p>
+                    <p class="h3 mb-0" th:text="${#numbers.formatDecimal(game.price, 1, 2)} + ' kr'">0,00 kr</p>
+                </div>
+                <a class="btn btn-primary btn-lg" th:href="@{/games}">Tillbaka till katalogen</a>
+            </div>
+        </div>
+    </article>
+</main>
+</body>
+</html>
